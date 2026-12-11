@@ -166,6 +166,9 @@ export default defineConfig({
   description: 'MTBBS（MT 论坛 BBS）——MT 论坛与 52 破解的跨平台客户端：Android / Windows / 鸿蒙同一套代码，完整解析与渲染、边写边渲染的编辑器、只读 MCP。',
   base,
   cleanUrls: true,
+  // 生成 sitemap.xml（配合 public/robots.txt）；hostname 需含 base 前缀，
+  // 否则 loc 会缺 /mtbbs_app_docs/ 而指向不存在的地址
+  sitemap: { hostname: 'https://qcxs.github.io/mtbbs_app_docs/' },
   // 需要先 git init 才有提交时间；没有 git 时保持关闭，避免每页显示当前时间
   lastUpdated: false,
   head: [

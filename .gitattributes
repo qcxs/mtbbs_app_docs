@@ -1,0 +1,15 @@
+# 仓库统一按 LF 存储文本；检出时的处理交给各平台（不强制改写工作区，避免无意义 diff）
+* text=auto
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# 这些文件不需要参与 diff 统计
+package-lock.json -diff
+docs/public/shots/** -diff

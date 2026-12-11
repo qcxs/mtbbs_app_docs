@@ -1,0 +1,14 @@
+本仓库包含两部分内容，许可不同：
+
+1. 文档内容（`docs/` 下的 Markdown、图片、`*.svg` 等）
+   采用 Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）。
+   许可全文：https://creativecommons.org/licenses/by-sa/4.0/legalcode
+   要点：转载、改编需署名（注明来源于 MTBBS 用户手册）并以相同许可共享。
+
+2. 工具代码（`scripts/` 下的脚本、`.github/` 下的工作流、构建配置）
+   随应用仓库 mtbbs_app 一并采用 GNU General Public License v3.0。
+   许可全文：https://www.gnu.org/licenses/gpl-3.0.html
+
+应用本体（其名称、图标与界面截图）的许可见 https://github.com/qcxs/mtbbs_app 。
+
+本项目为非官方文档，与 Discuz 官方及 MT 论坛运营方无隶属关系。

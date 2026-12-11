@@ -297,8 +297,8 @@ docs/
 
 ```
 mtbbs_app_docs/
-├── PLAN.md                 ← 本计划（不发布）
-├── SHOTS.md                ← 截图清单与拍摄规范（不发布）
+├── PLAN.md                 ← 本计划（不进站点）
+├── SHOTS.md                ← 截图清单与拍摄规范（不进站点）
 ├── package.json
 ├── docs/
 │   ├── .vitepress/

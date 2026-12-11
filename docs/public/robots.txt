@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qcxs.github.io/mtbbs_app_docs/sitemap.xml

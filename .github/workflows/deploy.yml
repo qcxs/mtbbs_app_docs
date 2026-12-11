@@ -3,6 +3,16 @@ name: Deploy docs
 on:
   push:
     branches: [main]
+    # 只有会影响站点产物的改动才部署：
+    #   docs/ 是内容与主题；package* 影响依赖；workflow 自身改了要验证；
+    #   scripts/ 里的 check-shots 会拦构建，改了它也要跑一次验证。
+    # 改 README / PLAN / PROGRESS / WRITING / SHOTS 等辅助文件不会触发。
+    paths:
+      - 'docs/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
