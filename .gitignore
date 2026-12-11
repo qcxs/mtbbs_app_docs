@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/.vitepress/.temp/
+.vite/
+*.tsbuildinfo
+
+# 本地 DSH bundle（MCP 连接用，含访问令牌，禁止入库）
+.dsh-bundles/
+
+# 截图原始素材与草稿（只用于 scripts/import-screenshots.py 重新导入，不入库）
+tmp/
+
+# 编辑器与系统垃圾
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 打包与压缩残留
+*.zip
+*.7z
+~$*

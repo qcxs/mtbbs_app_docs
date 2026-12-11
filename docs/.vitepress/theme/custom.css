@@ -1,0 +1,268 @@
+/* ==========================================================================
+   MTBBS 用户手册 · 站点样式
+   只补三件事：截图的统一外观、深色配对、设计原则块。
+   其它一切沿用 VitePress 默认主题（不重做设计，减少维护面）。
+   ========================================================================== */
+
+:root {
+  --vp-c-brand-1: #2f6b4f;
+  --vp-c-brand-2: #3f7d5b;
+  --vp-c-brand-3: #4e8f6b;
+  --vp-c-brand-soft: rgba(63, 125, 91, 0.14);
+}
+
+.dark {
+  --vp-c-brand-1: #7fb99a;
+  --vp-c-brand-2: #6aa889;
+  --vp-c-brand-3: #55927a;
+  --vp-c-brand-soft: rgba(127, 185, 154, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   1. 截图
+   用法：
+     <figure class="shot">
+       <img src="/shots/thread-01-reading.png" alt="…图注要说明这张图证明了什么" />
+       <figcaption>图 4-1 宽屏下主帖在左、评论在右</figcaption>
+     </figure>
+
+   深色配对（一张浅色 + 一张深色，读者不用点切换）：
+     <figure class="shot shot-auto">
+       <img class="shot-light" src="/shots/x.png" alt="…" />
+       <img class="shot-dark"  src="/shots/x-dark.png" alt="…" />
+       <figcaption>…</figcaption>
+     </figure>
+   -------------------------------------------------------------------------- */
+.shot {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.shot img {
+  display: inline-block;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  background: var(--vp-c-bg-soft);
+  cursor: zoom-in;
+}
+
+.dark .shot img {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* 窄屏/1x 原图单独限宽：这些截图是逻辑像素 1:1 抓的（宽 484~556），
+   撑满正文宽度会被放大变糊。420px 接近原生尺寸，细节清楚又不占满屏。 */
+.shot.phone img {
+  max-width: 420px;
+}
+
+.shot.desktop img {
+  max-width: 720px;
+}
+
+.shot figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+/* 深色配对：默认显示浅色图，切到深色主题显示深色图 */
+.shot-auto .shot-dark {
+  display: none;
+}
+
+.dark .shot-auto .shot-light {
+  display: none;
+}
+
+.dark .shot-auto .shot-dark {
+  display: inline-block;
+}
+
+/* 一组图（对比 / 相关）：**上下排**。
+   左右并排会让每张只剩一半宽度，宽屏截图里的字就看不清了 —— 没有并排的必要。 */
+.shot-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.shot-pair .shot {
+  margin: 0;
+}
+
+.shot-pair .shot img {
+  max-width: 100%;
+}
+
+/* 动图：与截图同样的外观，但不吃 zoom */
+.shot video {
+  max-width: 360px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+}
+
+/* --------------------------------------------------------------------------
+   2. 设计原则块（自定义容器 ::: principle <标签>）
+   -------------------------------------------------------------------------- */
+.vp-principle {
+  margin: 16px 0 8px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--vp-c-text-1);
+}
+
+.vp-principle p {
+  margin: 0;
+}
+
+.vp-principle-title {
+  margin: 0 0 4px !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+
+/* --------------------------------------------------------------------------
+   3. 设置路径（面包屑式定位，正文里高频出现）
+   用法：<code class="path">设置 → 站点设置 → 页面接管</code>
+   -------------------------------------------------------------------------- */
+code.path {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   5. 架构流程图（纯 CSS，无 Mermaid 运行时；窄屏纵向、宽屏可横向排）
+   用法：
+     <div class="arch-flow">
+       <div class="arch-node"><strong>页面</strong><span>帖子页</span></div>
+       <div class="arch-arrow">↓</div>
+       <div class="arch-node">…</div>
+     </div>
+   -------------------------------------------------------------------------- */
+.arch-flow {
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.arch-node {
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.arch-node strong {
+  display: block;
+  color: var(--vp-c-text-1);
+}
+
+.arch-node span {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.arch-node.accent {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.arch-arrow {
+  text-align: center;
+  color: var(--vp-c-text-3);
+  font-size: 16px;
+  line-height: 1;
+  padding: 6px 0;
+}
+
+.arch-branch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .arch-branch {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. 首页能力矩阵（三列卡片，窄屏堆叠）
+   -------------------------------------------------------------------------- */
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.cap-grid > div {
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+}
+
+.cap-grid strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cap-grid span {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .cap-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* --------------------------------------------------------------------------
+   7. 图片灯箱（点击截图全屏查看）
+   由 theme/index.ts 直接创建/移除 DOM，不依赖第三方库。
+   尺寸按视口给（94vw/94vh），因此不会被正文容器裁切 —— 上一版 medium-zoom
+   就是在容器里做 transform，放大后被祖先的 overflow 切掉一块。
+   -------------------------------------------------------------------------- */
+.vp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3vh 3vw;
+  background: rgba(0, 0, 0, 0.86);
+  cursor: zoom-out;
+}
+
+.vp-lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  background: var(--vp-c-bg);
+  cursor: default;
+}
