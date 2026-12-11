@@ -4,8 +4,11 @@
 // 只做两件事，不联网、不依赖第三方包：
 //   1. 扫 docs/**/*.md，提取 ![](…)、<img src="…">、<source src="…">、[链接](/shots/…)
 //   2. 与 docs/public/shots 下的实际文件比对
+//
+// 注意：路径一律用 posix 形式（"/"）拼接，**不要**把 "/" 换成 "\\"。
+// Windows 两种都认，Linux 不认反斜杠 —— 早期版本在 Windows 上通过、CI 上全部误报缺图。
 import { readdirSync, readFileSync, statSync } from 'node:fs'
-import { join, relative, posix } from 'node:path'
+import { join, relative } from 'node:path'
 
 const root = process.cwd()
 const docsDir = join(root, 'docs')
@@ -16,8 +19,7 @@ function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (name === '.vitepress' || name === 'node_modules') continue
     const full = join(dir, name)
-    const st = statSync(full)
-    if (st.isDirectory()) walk(full, out)
+    if (statSync(full).isDirectory()) walk(full, out)
     else if (name.endsWith('.md')) out.push(full)
   }
   return out
@@ -42,16 +44,27 @@ function extractRefs(raw) {
   return refs.map((r) => r.split('#')[0].split('?')[0])
 }
 
-/** 所有已存在的截图文件（相对 /shots/ 的路径） */
+/** 相对路径统一成 posix 形式（Windows 的 relative() 给的是 "a\\b"） */
+function toPosix(p) {
+  return p.split(/[\\/]/).filter(Boolean).join('/')
+}
+
+/** 所有已存在的截图文件（相对 /shots/ 的 posix 路径） */
 function existingShots(dir, base = dir, out = []) {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name)
     if (statSync(full).isDirectory()) existingShots(full, base, out)
     else if (/\.(png|jpe?g|webp|gif|webm|mp4|svg)$/i.test(name)) {
-      out.push(posix.join(...relative(base, full).split('\\')))
+      out.push(toPosix(relative(base, full)))
     }
   }
   return out
+}
+
+/** /shots/x/y.png → 磁盘上的绝对路径（平台无关） */
+function shotPath(ref) {
+  const rel = ref.replace(/^\//, '') // shots/x/y.png
+  return join(docsDir, 'public', ...rel.split('/'))
 }
 
 const files = walk(docsDir)
@@ -63,24 +76,28 @@ for (const file of files) {
   for (const ref of extractRefs(text)) {
     total++
     if (!used.has(ref)) used.set(ref, [])
-    used.get(ref).push(posix.join(...relative(docsDir, file).split('\\')))
+    used.get(ref).push(toPosix(relative(docsDir, file)))
   }
 }
 
 const missing = []
 for (const ref of used.keys()) {
-  const abs = join(docsDir, 'public', ref.replace(/^\//, '').replaceAll('/', '\\'))
   try {
-    if (!statSync(abs).isFile()) missing.push(ref)
+    if (!statSync(shotPath(ref)).isFile()) missing.push(ref)
   } catch {
     missing.push(ref)
   }
 }
 
 const onDisk = existingShots(shotsDir)
-const orphans = onDisk.filter((name) => !used.has(`/shots/${name}`))
+const orphanNames = []
+for (const name of onDisk) {
+  if (!used.has(`/shots/${name}`)) orphanNames.push(name)
+}
 
-console.log(`引用 ${total} 处，去重后 ${used.size} 个资源；磁盘上 ${onDisk.length} 个文件。`)
+console.log(
+  `引用 ${total} 处，去重后 ${used.size} 个资源；磁盘上 ${onDisk.length} 个文件。`
+)
 
 if (missing.length) {
   console.error(`\n缺图 ${missing.length} 个：`)
@@ -90,9 +107,11 @@ if (missing.length) {
   }
 }
 
-if (orphans.length) {
-  console.warn(`\n未被引用的图 ${orphans.length} 个（可能已过期，或还没写进正文）：`)
-  for (const name of orphans) console.warn(`  /shots/${name}`)
+if (orphanNames.length) {
+  console.warn(
+    `\n未被引用的图 ${orphanNames.length} 个（可能已过期，或还没写进正文）：`
+  )
+  for (const name of orphanNames) console.warn(`  /shots/${name}`)
 }
 
 if (missing.length) {

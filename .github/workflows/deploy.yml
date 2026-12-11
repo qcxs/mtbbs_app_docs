@@ -31,6 +31,15 @@ jobs:
       - name: Check screenshots
         run: npm run check:shots
 
+      # 失败时把现场打出来，省得再为"文件到底在不在"猜一轮
+      - name: Diagnostics (on failure)
+        if: failure()
+        run: |
+          echo "--- docs/public/shots ---"
+          ls -la docs/public/shots | head -40
+          echo "--- node / npm ---"
+          node -v && npm -v
+
       - name: Build
         run: npm run docs:build
         env:
